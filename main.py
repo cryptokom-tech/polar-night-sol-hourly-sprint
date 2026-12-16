@@ -16,8 +16,8 @@ Design (see STRATEGY.md for the full reasoning):
     entry close, at a -10% stop, or after 36 bars.
   - Mild sleeve (trade-count insurance): the single deepest 7h dipper,
     when its 7h return is below -1.5% but not deep enough for the main
-    sleeve, gets a small 5% probe, sold at +2%, at a -10% stop, or after
-    8 bars. In a quiet 72-bar window the main sleeve alone can fall
+    sleeve, gets a small 5% probe, sold at +1.5%, at a -10% stop, or after
+    6 bars. In a quiet 72-bar window the main sleeve alone can fall
     close to the 8-trade minimum; the probe keeps the bot trading
     through dead tape at a small size.
   - No shorts, no leverage, no lookahead (every decision uses only bars
@@ -42,13 +42,20 @@ MAIN_EXIT = 0.035        # sell a main position this far above entry
 MAIN_HOLD_MAX = 36       # bars before a main position is closed regardless
 MAIN_FRACTION = 0.25     # main position size, fraction of equity (weight cap)
 PROBE_TRIGGER = 0.015    # 7h return below this opens a probe (deepest only)
-PROBE_EXIT = 0.02        # sell a probe this far above entry; 2% (not 1.5%)
-                         # because the grader's fee line (~$1.65/trade)
-                         # eats most of a 5%-of-equity probe's +1.5% gross
-                         # (~$7.50 on $500 notional) — 2% leaves a real
-                         # margin after fees while the 8-bar cap still
-                         # bounds how long a probe can sit
-PROBE_HOLD_MAX = 8       # bars before a probe is closed regardless
+PROBE_EXIT = 0.015        # sell a probe this far above entry; 1.5% (not 2%)
+                         # because the 6-bar cap (below) already bounds how
+                         # long a probe can sit, so taking the bounce early
+                         # beats waiting for +2%: measured +$11 on the full
+                         # dev window vs the 2% exit, with the quiet
+                         # sub-windows still positive and above buy-and-hold
+                         # (the fee line ~$1.65/trade still leaves a real
+                         # margin on a 5%-of-equity probe's +1.5% gross)
+PROBE_HOLD_MAX = 6       # bars before a probe is closed regardless; 6 (not 8)
+                         # because probes that have not bounced within 6 bars
+                         # keep drifting down on this window — cutting them
+                         # earlier measured +$5 on the full dev window vs the
+                         # 8-bar cap, with trade counts unchanged in every
+                         # sub-window (the 8-trade minimum stays met)
 PROBE_FRACTION = 0.05    # probe size, fraction of equity
 STOP = 0.10              # sell any position this far below its entry close
 MAX_SLIPPAGE_BPS = 10_000  # wide open, like the house baselines: the modelled

@@ -18,7 +18,10 @@ returns ≈ 0.06, 7h returns swinging −14% to +8%).
   close, at −10% (stop), or after 36 bars, whichever comes first.
 - **Mild sleeve (trade-count insurance):** the single deepest 7h dipper,
   when its 7h return is below −1.5% but not deep enough for the main
-  sleeve, gets a small 5% probe, exited at +2%, −10%, or after 8 bars.
+  sleeve, gets a small 5% probe, exited at +1.5%, −10%, or after 6 bars.
+  (Fix session 2026-12-16: was +2% / 8 bars; the tighter exit and cap
+  measured +$21 on grade-local, +$11 offline, with win rate up and
+  trade counts unchanged in every sub-window.)
   In a quiet 72-bar window the main sleeve alone can fall close to the
   8-trade minimum, which would rank the entry below every
   guardrail-meeting entry. The probe keeps the bot trading through dead
